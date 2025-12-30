@@ -2,13 +2,12 @@
 
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
+
 import { createClient } from '@/utils/supabase/server'
 
 export async function login(formData: FormData) {
     const supabase = await createClient()
 
-    // Type-casting here for convenience
-    // In a real app, you might want to validate the inputs
     const data = {
         email: formData.get('email') as string,
         password: formData.get('password') as string,
@@ -17,7 +16,7 @@ export async function login(formData: FormData) {
     const { error } = await supabase.auth.signInWithPassword(data)
 
     if (error) {
-        redirect('/login?error=Invalid login credentials')
+        redirect('/login?error=' + error.message) // Simple error handling
     }
 
     revalidatePath('/', 'layout')
@@ -30,14 +29,19 @@ export async function signup(formData: FormData) {
     const data = {
         email: formData.get('email') as string,
         password: formData.get('password') as string,
+        options: {
+            data: {
+                full_name: formData.get('full_name') as string,
+            }
+        }
     }
 
     const { error } = await supabase.auth.signUp(data)
 
     if (error) {
-        redirect('/login?error=Could not authenticate user')
+        redirect('/signup?error=' + error.message)
     }
 
     revalidatePath('/', 'layout')
-    redirect('/dashboard')
+    redirect('/dashboard') // Or /verify-email if email confirmation is on, but assuming direct for now or auto-confirm
 }

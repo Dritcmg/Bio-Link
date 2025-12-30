@@ -1,0 +1,24 @@
+
+> bio-link@0.1.0 build
+> next build
+
+   ▲ Next.js 16.0.8 (Turbopack)
+   - Environments: .env.local
+
+ ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 2.7s
+   Running TypeScript ...
+Failed to compile.
+
+./src/app/(dashboard)/actions.ts:16:60
+Type error: Property 'position' does not exist on type 'never'.
+
+[0m [90m 14 |[39m     [90m// Get max position[39m
+ [90m 15 |[39m     [36mconst[39m { data[33m:[39m links } [33m=[39m [36mawait[39m supabase[33m.[39m[36mfrom[39m([32m'links'[39m)[33m.[39mselect([32m'position'[39m)[33m.[39meq([32m'user_id'[39m[33m,[39m user[33m.[39mid)[33m.[39morder([32m'position'[39m[33m,[39m { ascending[33m:[39m [36mfalse[39m })[33m.[39mlimit([35m1[39m)
+[31m[1m>[22m[39m[90m 16 |[39m     [36mconst[39m position [33m=[39m links [33m&&[39m links[33m.[39mlength [33m>[39m [35m0[39m [33m?[39m (links[[35m0[39m][33m.[39mposition [33m||[39m [35m0[39m) [33m+[39m [35m1[39m [33m:[39m [35m0[39m
+ [90m    |[39m                                                            [31m[1m^[22m[39m
+ [90m 17 |[39m
+ [90m 18 |[39m     [36mawait[39m supabase[33m.[39m[36mfrom[39m([32m'links'[39m)[33m.[39minsert({
+ [90m 19 |[39m         user_id[33m:[39m user[33m.[39mid[33m,[39m[0m
+Next.js build worker exited with code: 1 and signal: null
